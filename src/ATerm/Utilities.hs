@@ -46,7 +46,7 @@ import qualified Control.Monad as M
 import Data.Monoid
 
 import qualified Data.List as L ( foldl' )
-import Prelude hiding (foldr, foldl, map, mapM_, mapM, concatMap)
+import Prelude ( (.), (++), Bool (..), Eq (..), Int, Integer, Maybe (..), Monad (..), String, const, flip, seq )
 import qualified Prelude as P
 
 ---------------------------------------------------------------------
