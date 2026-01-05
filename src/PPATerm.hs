@@ -4,7 +4,7 @@ import System.Console.GetOpt
 import System.Environment ( getArgs )
 
 import Control.Monad ( when )
-import Data.List ( foldl', isSuffixOf )
+import qualified Data.List as L
 
 -- Project specific imports
 import ATerm.Pretty ( ppATerm )
@@ -42,12 +42,12 @@ main :: IO ()
 main = do
   args <- getArgs
   let (flags, _, errors) = getOpt RequireOrder options args
-      opts = foldl' (.) id flags defaultOptions
+      opts = L.foldl' (.) id flags defaultOptions
   when (not (null errors)) $ error (concat errors ++ usageInfo header options)
   cs <- removeTrailingDot <$> maybe getContents readFile (optSource opts)
   let aterms = U.readATerm cs
   print (ppATerm aterms)
   where
   removeTrailingDot s
-    | length s >= 2 && ".\n" `isSuffixOf` s = init (init s)
+    | length s >= 2 && ".\n" `L.isSuffixOf` s = init (init s)
     | otherwise = s
